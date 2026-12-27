@@ -83,7 +83,11 @@ public sealed class GlCommands
     {
         _gl.Enable(EnableCap.DepthTest);
         _gl.DepthFunc(DepthFunction.Lequal);
+        _gl.DepthMask(true);
     }
+
+    /// <summary>Enables or disables depth-buffer writes.</summary>
+    public void SetDepthMask(bool enabled) => _gl.DepthMask(enabled);
 
     /// <summary>Enables or disables face culling.</summary>
     public void SetCullFace(bool enabled)
