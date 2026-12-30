@@ -75,6 +75,76 @@ public sealed class GlCommands
     public void BindFramebuffer(int framebuffer) =>
         _gl.BindFramebuffer(FramebufferTarget.Framebuffer, (uint)framebuffer);
 
+    /// <summary>Creates a framebuffer.</summary>
+    public uint GenFramebuffer() => _gl.GenFramebuffer();
+
+    /// <summary>Deletes a framebuffer.</summary>
+    public void DeleteFramebuffer(uint framebuffer) => _gl.DeleteFramebuffer(framebuffer);
+
+    /// <summary>Creates a renderbuffer.</summary>
+    public uint GenRenderbuffer() => _gl.GenRenderbuffer();
+
+    /// <summary>Deletes a renderbuffer.</summary>
+    public void DeleteRenderbuffer(uint renderbuffer) => _gl.DeleteRenderbuffer(renderbuffer);
+
+    /// <summary>Binds a renderbuffer.</summary>
+    public void BindRenderbuffer(uint renderbuffer) =>
+        _gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, renderbuffer);
+
+    /// <summary>Allocates multisample color storage.</summary>
+    public void RenderbufferStorageMultisampleColor(int samples, int width, int height) =>
+        _gl.RenderbufferStorageMultisample(
+            RenderbufferTarget.Renderbuffer,
+            (uint)samples,
+            InternalFormat.Rgba8,
+            (uint)width,
+            (uint)height);
+
+    /// <summary>Allocates multisample depth storage.</summary>
+    public void RenderbufferStorageMultisampleDepth(int samples, int width, int height) =>
+        _gl.RenderbufferStorageMultisample(
+            RenderbufferTarget.Renderbuffer,
+            (uint)samples,
+            InternalFormat.DepthComponent24,
+            (uint)width,
+            (uint)height);
+
+    /// <summary>Attaches a color renderbuffer to the bound framebuffer.</summary>
+    public void FramebufferColorRenderbuffer(uint renderbuffer) =>
+        _gl.FramebufferRenderbuffer(
+            FramebufferTarget.Framebuffer,
+            FramebufferAttachment.ColorAttachment0,
+            RenderbufferTarget.Renderbuffer,
+            renderbuffer);
+
+    /// <summary>Attaches a depth renderbuffer to the bound framebuffer.</summary>
+    public void FramebufferDepthRenderbuffer(uint renderbuffer) =>
+        _gl.FramebufferRenderbuffer(
+            FramebufferTarget.Framebuffer,
+            FramebufferAttachment.DepthAttachment,
+            RenderbufferTarget.Renderbuffer,
+            renderbuffer);
+
+    /// <summary>True when the bound framebuffer is complete.</summary>
+    public bool FramebufferComplete() =>
+        _gl.CheckFramebufferStatus(FramebufferTarget.Framebuffer) == GLEnum.FramebufferComplete;
+
+    /// <summary>Resolves a multisample color buffer onto another framebuffer.</summary>
+    public void BlitFramebuffer(int readFramebuffer, int drawFramebuffer, int width, int height)
+    {
+        _gl.BindFramebuffer(FramebufferTarget.ReadFramebuffer, (uint)readFramebuffer);
+        _gl.BindFramebuffer(FramebufferTarget.DrawFramebuffer, (uint)drawFramebuffer);
+        _gl.BlitFramebuffer(
+            0, 0, width, height,
+            0, 0, width, height,
+            ClearBufferMask.ColorBufferBit,
+            BlitFramebufferFilter.Nearest);
+        _gl.BindFramebuffer(FramebufferTarget.Framebuffer, (uint)drawFramebuffer);
+    }
+
+    /// <summary>Enables multisample rasterization when the target supports it.</summary>
+    public void EnableMultisample() => _gl.Enable(EnableCap.Multisample);
+
     /// <summary>Sets the viewport.</summary>
     public void Viewport(int width, int height) => _gl.Viewport(0, 0, (uint)width, (uint)height);
 
