@@ -86,6 +86,13 @@ public sealed class GlCommands
         _gl.DepthMask(true);
     }
 
+    /// <summary>Disables depth testing so overlay lines stay visible.</summary>
+    public void DisableDepth()
+    {
+        _gl.Disable(EnableCap.DepthTest);
+        _gl.DepthMask(false);
+    }
+
     /// <summary>Enables or disables depth-buffer writes.</summary>
     public void SetDepthMask(bool enabled) => _gl.DepthMask(enabled);
 
