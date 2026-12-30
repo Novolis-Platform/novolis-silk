@@ -209,7 +209,46 @@ public sealed class GlCommands
     public void DrawLines(int vertexCount) => _gl.DrawArrays(PrimitiveType.Lines, 0, (uint)vertexCount);
 
     /// <summary>Draws triangle primitives.</summary>
-    public void DrawTriangles(int vertexCount) => _gl.DrawArrays(PrimitiveType.Triangles, 0, (uint)vertexCount);
+    public void DrawTriangles(int vertexCount) => DrawTriangles(0, vertexCount);
+
+    /// <summary>Draws a triangle range.</summary>
+    public void DrawTriangles(int first, int vertexCount) =>
+        _gl.DrawArrays(PrimitiveType.Triangles, first, (uint)vertexCount);
+
+    /// <summary>Creates a 2D texture.</summary>
+    public uint GenTexture() => _gl.GenTexture();
+
+    /// <summary>Deletes a texture.</summary>
+    public void DeleteTexture(uint texture) => _gl.DeleteTexture(texture);
+
+    /// <summary>Binds texture unit 0.</summary>
+    public void ActiveTexture0() => _gl.ActiveTexture(TextureUnit.Texture0);
+
+    /// <summary>Binds a 2D texture.</summary>
+    public void BindTexture2D(uint texture) => _gl.BindTexture(TextureTarget.Texture2D, texture);
+
+    /// <summary>Uploads tightly packed RGBA8 pixels with linear clamp sampling.</summary>
+    public unsafe void TexImageRgba(int width, int height, ReadOnlySpan<byte> rgba)
+    {
+        fixed (byte* p = rgba)
+        {
+            _gl.TexImage2D(
+                TextureTarget.Texture2D,
+                0,
+                InternalFormat.Rgba8,
+                (uint)width,
+                (uint)height,
+                0,
+                PixelFormat.Rgba,
+                PixelType.UnsignedByte,
+                p);
+        }
+
+        _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
+        _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
+        _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)TextureWrapMode.ClampToEdge);
+        _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)TextureWrapMode.ClampToEdge);
+    }
 
     /// <summary>Enables alpha blending.</summary>
     public void EnableBlend()
