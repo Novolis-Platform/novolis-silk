@@ -148,6 +148,20 @@ public sealed class GlCommands
     /// <summary>Sets the viewport.</summary>
     public void Viewport(int width, int height) => _gl.Viewport(0, 0, (uint)width, (uint)height);
 
+    /// <summary>Sets the viewport rectangle in framebuffer pixels (origin bottom-left).</summary>
+    public void Viewport(int x, int y, int width, int height) =>
+        _gl.Viewport(x, y, (uint)System.Math.Max(0, width), (uint)System.Math.Max(0, height));
+
+    /// <summary>Clips rasterization to a framebuffer rectangle.</summary>
+    public void EnableScissor(int x, int y, int width, int height)
+    {
+        _gl.Enable(EnableCap.ScissorTest);
+        _gl.Scissor(x, y, (uint)System.Math.Max(0, width), (uint)System.Math.Max(0, height));
+    }
+
+    /// <summary>Disables scissor clipping.</summary>
+    public void DisableScissor() => _gl.Disable(EnableCap.ScissorTest);
+
     /// <summary>Enables depth test with lequal.</summary>
     public void EnableDepthLequal()
     {
