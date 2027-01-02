@@ -91,6 +91,22 @@ public sealed class GlCommands
     public void BindRenderbuffer(uint renderbuffer) =>
         _gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, renderbuffer);
 
+    /// <summary>Allocates single-sample color storage.</summary>
+    public void RenderbufferStorageColor(int width, int height) =>
+        _gl.RenderbufferStorage(
+            RenderbufferTarget.Renderbuffer,
+            InternalFormat.Rgba8,
+            (uint)width,
+            (uint)height);
+
+    /// <summary>Allocates single-sample depth storage.</summary>
+    public void RenderbufferStorageDepth(int width, int height) =>
+        _gl.RenderbufferStorage(
+            RenderbufferTarget.Renderbuffer,
+            InternalFormat.DepthComponent24,
+            (uint)width,
+            (uint)height);
+
     /// <summary>Allocates multisample color storage.</summary>
     public void RenderbufferStorageMultisampleColor(int samples, int width, int height) =>
         _gl.RenderbufferStorageMultisample(
