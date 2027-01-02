@@ -258,7 +258,7 @@ public sealed class GlCommands
     public void BindTexture2D(uint texture) => _gl.BindTexture(TextureTarget.Texture2D, texture);
 
     /// <summary>Uploads tightly packed RGBA8 pixels with linear clamp sampling.</summary>
-    public unsafe void TexImageRgba(int width, int height, ReadOnlySpan<byte> rgba)
+    public unsafe void TexImageRgba(int width, int height, ReadOnlySpan<byte> rgba, bool wrapRepeatS = false)
     {
         fixed (byte* p = rgba)
         {
@@ -276,7 +276,7 @@ public sealed class GlCommands
 
         _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
         _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
-        _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)TextureWrapMode.ClampToEdge);
+        _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapS, (int)(wrapRepeatS ? TextureWrapMode.Repeat : TextureWrapMode.ClampToEdge));
         _gl.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureWrapT, (int)TextureWrapMode.ClampToEdge);
     }
 
