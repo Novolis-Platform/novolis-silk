@@ -287,6 +287,13 @@ public sealed class GlCommands
         _gl.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.OneMinusSrcAlpha);
     }
 
+    /// <summary>Enables additive glow blending.</summary>
+    public void EnableBlendAdditive()
+    {
+        _gl.Enable(EnableCap.Blend);
+        _gl.BlendFunc(BlendingFactor.SrcAlpha, BlendingFactor.One);
+    }
+
     /// <summary>Disables blending.</summary>
     public void DisableBlend() => _gl.Disable(EnableCap.Blend);
 
